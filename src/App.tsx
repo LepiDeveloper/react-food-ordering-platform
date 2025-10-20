@@ -1,35 +1,52 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useKeycloak } from "@react-keycloak/web";
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import LoginPage from "./pages/LoginPage";
+import RestaurantCreatePage from "./pages/RestaurantCreatePage";
+import OwnerDashboardPage from "./pages/OwnerDashboardPage";
+import { useRestaurant } from "./hooks/useRestaurant";
 
-function App() {
-  const [count, setCount] = useState(0)
+function AuthenticatedApp() {
+    const { keycloak } = useKeycloak();
+    const navigate = useNavigate();
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    // Keycloak userId from token
+    const ownerId = keycloak?.tokenParsed?.sub;
+    const { data: restaurant, isLoading } = useRestaurant(ownerId);
+
+    useEffect(() => {
+        if (!isLoading) {
+            if (!restaurant) navigate("/owner/restaurant/create");
+            else navigate("/owner/dashboard");
+        }
+    }, [isLoading, restaurant, navigate]);
+
+    return null; // nothing shown while redirecting
 }
 
-export default App
+function App() {
+    const { keycloak, initialized } = useKeycloak();
+
+    if (!initialized) return <div>Loading...</div>;
+
+    return (
+        <BrowserRouter>
+            {!keycloak.authenticated ? (
+                <Routes>
+                    <Route path="*" element={<LoginPage />} />
+                </Routes>
+            ) : (
+                <Routes>
+                    <Route path="/auth" element={<AuthenticatedApp />} />
+                    <Route path="/owner/restaurant/create" element={<RestaurantCreatePage />} />
+                    <Route path="/owner/dashboard" element={<OwnerDashboardPage />} />
+                    <Route path="*" element={<Navigate to="/auth" replace />} />
+                </Routes>
+            )}
+        </BrowserRouter>
+    );
+}
+
+
+
+export default App;
