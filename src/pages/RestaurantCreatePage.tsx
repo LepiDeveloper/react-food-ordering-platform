@@ -1,12 +1,9 @@
+import RestaurantCreateForm from "../components/restaurant/RestaurantCreateForm";
 
 export default function RestaurantCreatePage() {
     return (
-        <div>
-            <h1>Create Restaurant</h1>
-            <p>Form will go here...</p>
+        <div style={{ padding: "2rem" }}>
+            <RestaurantCreateForm />
         </div>
     );
 }
-
-
-
