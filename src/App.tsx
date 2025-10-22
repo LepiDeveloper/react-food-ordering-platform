@@ -7,12 +7,8 @@ import OwnerDashboardPage from "./pages/OwnerDashboardPage";
 import { useRestaurant } from "./hooks/useRestaurant";
 
 function AuthenticatedApp() {
-    const { keycloak } = useKeycloak();
     const navigate = useNavigate();
-
-    // Keycloak userId from token
-    const ownerId = keycloak?.tokenParsed?.sub;
-    const { data: restaurant, isLoading } = useRestaurant(ownerId);
+    const { data: restaurant, isLoading } = useRestaurant();
 
     useEffect(() => {
         if (!isLoading) {
