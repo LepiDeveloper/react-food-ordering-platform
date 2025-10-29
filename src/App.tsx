@@ -5,6 +5,8 @@ import LoginPage from "./pages/LoginPage";
 import RestaurantCreatePage from "./pages/RestaurantCreatePage";
 import OwnerDashboardPage from "./pages/OwnerDashboardPage";
 import { useRestaurant } from "./hooks/useRestaurant";
+import CustomerDashboardPage from "./pages/CustomerDashboardPage";
+import RestaurantDetailsPage from "./pages/RestaurantDetailsPage";
 
 function AuthenticatedApp() {
     const navigate = useNavigate();
@@ -27,20 +29,29 @@ function App() {
 
     return (
         <BrowserRouter>
-            {!keycloak.authenticated ? (
-                <Routes>
-                    <Route path="*" element={<LoginPage />} />
-                </Routes>
-            ) : (
-                <Routes>
-                    <Route path="/auth" element={<AuthenticatedApp />} />
-                    <Route path="/owner/restaurant/create" element={<RestaurantCreatePage />} />
-                    <Route path="/owner/dashboard" element={<OwnerDashboardPage />} />
-                    <Route path="*" element={<Navigate to="/auth" replace />} />
-                </Routes>
-            )}
+            <Routes>
+                {/* Public Routes - Always accessible */}
+                <Route path="/" element={<LoginPage />} />
+                <Route path="/customer/dashboard" element={<CustomerDashboardPage />} />
+                <Route path="/customer/restaurant/:restaurantId" element={<RestaurantDetailsPage />} />
+
+                {/* Protected Owner Routes - Require authentication */}
+                {keycloak.authenticated ? (
+                    <>
+                        <Route path="/auth" element={<AuthenticatedApp />} />
+                        <Route path="/owner/restaurant/create" element={<RestaurantCreatePage />} />
+                        <Route path="/owner/dashboard" element={<OwnerDashboardPage />} />
+                    </>
+                ) : (
+                    <Route path="/owner/*" element={<Navigate to="/" replace />} />
+                )}
+
+                {/* Fallback */}
+                <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
         </BrowserRouter>
     );
+
 }
 
 
