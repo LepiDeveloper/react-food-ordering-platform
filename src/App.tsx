@@ -7,6 +7,7 @@ import OwnerDashboardPage from "./pages/OwnerDashboardPage";
 import { useRestaurant } from "./hooks/useRestaurant";
 import CustomerDashboardPage from "./pages/CustomerDashboardPage";
 import RestaurantDetailsPage from "./pages/RestaurantDetailsPage";
+import DishManagementPage from "./pages/DishManagementPage";
 
 function AuthenticatedApp() {
     const navigate = useNavigate();
@@ -41,6 +42,7 @@ function App() {
                         <Route path="/auth" element={<AuthenticatedApp />} />
                         <Route path="/owner/restaurant/create" element={<RestaurantCreatePage />} />
                         <Route path="/owner/dashboard" element={<OwnerDashboardPage />} />
+                        <Route path="/owner/dishes" element={<DishManagementPage />} />
                     </>
                 ) : (
                     <Route path="/owner/*" element={<Navigate to="/" replace />} />

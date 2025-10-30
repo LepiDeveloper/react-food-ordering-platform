@@ -46,7 +46,9 @@ export default function LoginPage() {
                             size="large"
                             fullWidth
                             startIcon={<StorefrontIcon />}
-                            onClick={() => keycloak.login()}
+                            onClick={() =>
+                                keycloak.login({ redirectUri: window.location.origin + "/auth" })
+                            }
                             sx={{ py: 2, fontSize: "1.1rem" }}
                         >
                             Owner Login
