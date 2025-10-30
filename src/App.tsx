@@ -8,6 +8,9 @@ import { useRestaurant } from "./hooks/useRestaurant";
 import CustomerDashboardPage from "./pages/CustomerDashboardPage";
 import RestaurantDetailsPage from "./pages/RestaurantDetailsPage";
 import DishManagementPage from "./pages/DishManagementPage";
+import CheckoutPage from "./pages/CheckoutPage";
+import OrderTrackingPage from "./pages/OrderTrackingPage";
+import BasketPage from "./pages/BasketPage";
 
 function AuthenticatedApp() {
     const navigate = useNavigate();
@@ -35,6 +38,9 @@ function App() {
                 <Route path="/" element={<LoginPage />} />
                 <Route path="/customer/dashboard" element={<CustomerDashboardPage />} />
                 <Route path="/customer/restaurant/:restaurantId" element={<RestaurantDetailsPage />} />
+                <Route path="/customer/basket" element={<BasketPage />} />
+                <Route path="/customer/checkout" element={<CheckoutPage />} />
+                <Route path="/customer/order/:orderId" element={<OrderTrackingPage />} />
 
                 {/* Protected Owner Routes - Require authentication */}
                 {keycloak.authenticated ? (

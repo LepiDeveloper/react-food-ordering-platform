@@ -38,3 +38,40 @@ export interface Dish {
     draftVersion: DishVersion | null;
     hasPendingChanges: boolean;
 }
+
+export type OrderStatus =
+    | "PENDING"
+    | "ACCEPTED"
+    | "REJECTED"
+    | "READY"
+    | "PICKED_UP"
+    | "DELIVERED";
+
+export interface OrderItem {
+    dishId: string;
+    dishName: string;
+    quantity: number;
+    pricePerItem: number;
+}
+
+export interface Order {
+    id: string;
+    restaurantId: string;
+    status: OrderStatus;
+
+    customerName: string;
+    customerEmail: string;
+    deliveryAddress: Address;
+
+    items: OrderItem[];
+    totalPrice: number;
+    orderTime: string;
+
+    rejectionReason?: string;
+
+    acceptedAt?: string;
+    rejectedAt?: string;
+    readyAt?: string;
+    pickedUpAt?: string;
+    deliveredAt?: string;
+}
