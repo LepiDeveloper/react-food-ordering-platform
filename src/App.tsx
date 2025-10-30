@@ -11,6 +11,7 @@ import DishManagementPage from "./pages/DishManagementPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import OrderTrackingPage from "./pages/OrderTrackingPage";
 import BasketPage from "./pages/BasketPage";
+import OrderManagementPage from "./pages/OrderManagementPage";
 
 function AuthenticatedApp() {
     const navigate = useNavigate();
@@ -49,6 +50,7 @@ function App() {
                         <Route path="/owner/restaurant/create" element={<RestaurantCreatePage />} />
                         <Route path="/owner/dashboard" element={<OwnerDashboardPage />} />
                         <Route path="/owner/dishes" element={<DishManagementPage />} />
+                        <Route path="/owner/orders" element={<OrderManagementPage />} />
                     </>
                 ) : (
                     <Route path="/owner/*" element={<Navigate to="/" replace />} />
