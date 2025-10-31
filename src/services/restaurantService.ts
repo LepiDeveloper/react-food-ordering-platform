@@ -1,10 +1,8 @@
 import axios from "axios";
 import type { CreateRestaurantRequest } from "../model/restaurant";
 
-// Base API URL
 const API_URL = "http://localhost:8080/restaurants";
 
-// We pass the token from the component
 export async function getRestaurantByOwner(ownerId: string, token: string) {
     try {
         const response = await axios.get(`${API_URL}/by-owner/${ownerId}`, {

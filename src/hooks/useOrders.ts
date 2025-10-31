@@ -23,7 +23,7 @@ export function useRestaurantOrders(restaurantId?: string) {
             return getRestaurantOrders(restaurantId, keycloak.token);
         },
         enabled: !!keycloak.token && !!restaurantId,
-        refetchInterval: 5000, // Poll every 5 seconds for real-time updates
+        refetchInterval: 5000,
     });
 }
 
@@ -39,7 +39,7 @@ export function usePendingOrders(restaurantId?: string) {
             return getPendingOrders(restaurantId, keycloak.token);
         },
         enabled: !!keycloak.token && !!restaurantId,
-        refetchInterval: 3000, // Poll every 3 seconds - critical for 5-minute deadline
+        refetchInterval: 3000,
     });
 }
 

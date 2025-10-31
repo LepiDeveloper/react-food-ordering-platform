@@ -1,8 +1,6 @@
 
-// src/model/restaurant.ts
-
 export interface OpeningHours {
-    [day: string]: string; // e.g. "MONDAY": "09:00-18:00"
+    [day: string]: string;
 }
 
 export interface CreateRestaurantRequest {

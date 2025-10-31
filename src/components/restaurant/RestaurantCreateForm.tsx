@@ -1,5 +1,4 @@
 
-
 import { useState } from "react";
 import { Box, Button, MenuItem, TextField, Typography } from "@mui/material";
 import { Grid } from "@mui/material"
@@ -7,8 +6,6 @@ import type { CreateRestaurantRequest} from "../../model/restaurant";
 import { useNavigate } from "react-router-dom";
 import { useCreateRestaurant } from "../../hooks/useCreateRestaurant";
 
-
-// Static cuisine types (formatted for UI)
 const CUISINE_TYPES = [
     { value: "ITALIAN", label: "Italian" },
     { value: "FRENCH", label: "French" },
@@ -53,7 +50,6 @@ export default function RestaurantCreateForm() {
     const navigate = useNavigate();
     const { mutate, isPending} = useCreateRestaurant();
 
-// inside handleSubmit:
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         mutate(form, {
@@ -80,7 +76,6 @@ export default function RestaurantCreateForm() {
             </Typography>
 
             <Grid container spacing={2}>
-                {/* Basic Info */}
                 <Grid size={12}>
                     <TextField
                         label="Restaurant Name"
@@ -108,7 +103,6 @@ export default function RestaurantCreateForm() {
                     />
                 </Grid>
 
-                {/* Address */}
                 <Grid size={8}>
                     <TextField
                         label="Street"
@@ -154,7 +148,6 @@ export default function RestaurantCreateForm() {
                     />
                 </Grid>
 
-                {/* Details */}
                 <Grid size={6}>
                     <TextField
                         select
@@ -183,7 +176,6 @@ export default function RestaurantCreateForm() {
                     />
                 </Grid>
 
-                {/* Opening Hours */}
                 <Grid size={12}>
                     <Typography variant="h6" sx={{ mt: 2 }}>
                         Opening Hours

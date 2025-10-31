@@ -10,8 +10,6 @@ export async function getDishById(dishId: string, token: string): Promise<Dish> 
     return response.data;
 }
 
-// Updated to include drafts and out-of-stock
-// Updated to use the new endpoint that returns ALL dishes
 export async function getDishesByRestaurant(
     restaurantId: string,
     token: string

@@ -25,7 +25,6 @@ export default function RestaurantDetailsPage() {
         ascending: true,
     });
 
-    // Basket hooks
     const { data: basket } = useBasket();
     const addToBasketMutation = useAddItemToBasket();
     const [snackbar, setSnackbar] = useState({ open: false, message: "" });
@@ -46,7 +45,6 @@ export default function RestaurantDetailsPage() {
         setFilters(newFilters);
     };
 
-    // Basket functionality
     const handleAddToBasket = (dish: any) => {
         // Check if basket has items from different restaurant
         if (basket && basket.restaurantId !== restaurantId) {

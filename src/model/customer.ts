@@ -76,4 +76,8 @@ export interface Order {
     readyAt?: string;
     pickedUpAt?: string;
     deliveredAt?: string;
+    courierId?: string;
+    courierLatitude?: number;
+    courierLongitude?: number;
+    courierLocationUpdatedAt?: string;
 }

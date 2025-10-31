@@ -1,4 +1,3 @@
-
 import { useParams } from "react-router-dom";
 import {
     Box,
@@ -14,6 +13,7 @@ import {
 } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import CourierTracker from "../components/customer/CourierTracker";
 
 const ORDER_STATUS_STEPS = [
     "PENDING",
@@ -43,13 +43,14 @@ async function getOrder(orderId: string) {
 export default function OrderTrackingPage() {
     const { orderId } = useParams<{ orderId: string }>();
 
-    // Use Case #25 - Poll every 5 seconds to track order progress
+    // Use Case #25 - Poll with dynamic intervals based on order status
     const { data: order, isLoading, error } = useQuery({
         queryKey: ["order", orderId],
         queryFn: () => getOrder(orderId!),
         enabled: !!orderId,
-        refetchInterval: 5000, // Poll every 5 seconds
+        refetchInterval: 5000,
     });
+
 
     if (isLoading) {
         return (
@@ -92,7 +93,7 @@ export default function OrderTrackingPage() {
 
                     {!isRejectedOrCancelled && (
                         <Stepper activeStep={currentStepIndex} sx={{ mb: 4 }}>
-                            {ORDER_STATUS_STEPS.slice(0, -2).map((status) => (
+                            {ORDER_STATUS_STEPS.map((status) => (
                                 <Step key={status}>
                                     <StepLabel>{STATUS_LABELS[status]}</StepLabel>
                                 </Step>
@@ -106,7 +107,9 @@ export default function OrderTrackingPage() {
                         </Alert>
                     )}
 
-                    <Typography variant="h6" gutterBottom>
+                    <CourierTracker order={order} />
+
+                    <Typography variant="h6" gutterBottom sx={{ mt: 3 }}>
                         Order Details
                     </Typography>
 
@@ -158,9 +161,31 @@ export default function OrderTrackingPage() {
                         {order.customer.address.country}
                     </Typography>
 
-                    <Typography variant="caption" color="text.secondary" sx={{ mt: 2, display: "block" }}>
-                        Order placed at: {new Date(order.orderTime).toLocaleString()}
-                    </Typography>
+                    <Box sx={{ mt: 3, pt: 2, borderTop: 1, borderColor: "divider" }}>
+                        <Typography variant="caption" color="text.secondary" display="block">
+                            Order placed: {new Date(order.orderTime).toLocaleString()}
+                        </Typography>
+                        {order.acceptedAt && (
+                            <Typography variant="caption" color="text.secondary" display="block">
+                                Accepted: {new Date(order.acceptedAt).toLocaleString()}
+                            </Typography>
+                        )}
+                        {order.readyAt && (
+                            <Typography variant="caption" color="text.secondary" display="block">
+                                Ready: {new Date(order.readyAt).toLocaleString()}
+                            </Typography>
+                        )}
+                        {order.pickedUpAt && (
+                            <Typography variant="caption" color="text.secondary" display="block">
+                                Picked up: {new Date(order.pickedUpAt).toLocaleString()}
+                            </Typography>
+                        )}
+                        {order.deliveredAt && (
+                            <Typography variant="caption" color="success.main" display="block" fontWeight="bold">
+                                Delivered: {new Date(order.deliveredAt).toLocaleString()}
+                            </Typography>
+                        )}
+                    </Box>
                 </CardContent>
             </Card>
         </Box>

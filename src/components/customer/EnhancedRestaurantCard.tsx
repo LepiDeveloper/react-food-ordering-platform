@@ -13,7 +13,6 @@ interface EnhancedRestaurantCardProps {
 export default function EnhancedRestaurantCard({ restaurant, onClick }: EnhancedRestaurantCardProps) {
     const isOpen = restaurant.canAcceptOrders;
 
-    // Get price range symbol
     const getPriceSymbol = (range: string) => {
         switch (range) {
             case "CHEAP": return "€";
@@ -57,7 +56,6 @@ export default function EnhancedRestaurantCard({ restaurant, onClick }: Enhanced
                     {restaurant.cuisineType}
                 </Typography>
 
-                {/* Price Range */}
                 {restaurant.priceRange && (
                     <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mb: 1 }}>
                         <EuroIcon fontSize="small" color="action" />
@@ -67,7 +65,6 @@ export default function EnhancedRestaurantCard({ restaurant, onClick }: Enhanced
                     </Box>
                 )}
 
-                {/* Distance */}
                 {restaurant.distanceKm !== null && restaurant.distanceKm !== undefined && (
                     <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mb: 1 }}>
                         <PlaceIcon fontSize="small" color="action" />
@@ -77,7 +74,6 @@ export default function EnhancedRestaurantCard({ restaurant, onClick }: Enhanced
                     </Box>
                 )}
 
-                {/* Guesstimated Delivery Time */}
                 {restaurant.guesstimatedDeliveryMinutes && (
                     <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mb: 1 }}>
                         <LocalShippingIcon fontSize="small" color="action" />
@@ -87,7 +83,6 @@ export default function EnhancedRestaurantCard({ restaurant, onClick }: Enhanced
                     </Box>
                 )}
 
-                {/* Prep Time */}
                 <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                     <AccessTimeIcon fontSize="small" color="action" />
                     <Typography variant="body2" color="text.secondary">
@@ -95,7 +90,6 @@ export default function EnhancedRestaurantCard({ restaurant, onClick }: Enhanced
                     </Typography>
                 </Box>
 
-                {/* Busyness Indicator */}
                 {restaurant.busynessFactor > 1 && (
                     <Chip
                         label={`Busy (${restaurant.busynessFactor}x wait)`}

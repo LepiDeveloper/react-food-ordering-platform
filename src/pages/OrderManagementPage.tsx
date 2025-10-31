@@ -29,7 +29,6 @@ export default function OrderManagementPage() {
         );
     }
 
-    // Filter orders by status
     const acceptedOrders = allOrders.filter(
         (order) => order.status === "ACCEPTED" || order.status === "PREPARING"
     );
@@ -43,7 +42,6 @@ export default function OrderManagementPage() {
         (order) => order.status === "REJECTED" || order.status === "CANCELLED"
     );
 
-    // Check if any pending orders are about to expire (< 2 minutes left)
     const hasUrgentOrders = pendingOrders.some((order) => {
         const orderTime = new Date(order.orderTime).getTime();
         const now = Date.now();
@@ -98,7 +96,6 @@ export default function OrderManagementPage() {
                 <Tab label="Rejected" value="REJECTED" />
             </Tabs>
 
-            {/* Pending Orders Tab */}
             {tab === "PENDING" && (
                 <Box>
                     {pendingOrders.length === 0 ? (
@@ -108,7 +105,7 @@ export default function OrderManagementPage() {
                     ) : (
                         <>
                             <Alert severity="warning" sx={{ mb: 3 }}>
-                                <strong>Use Case #10 & #11:</strong> Accept or reject orders within 5 minutes.
+                                Accept or reject orders within 5 minutes.
                                 Orders without a decision will be automatically declined.
                             </Alert>
                             <Grid container spacing={3}>
@@ -123,7 +120,6 @@ export default function OrderManagementPage() {
                 </Box>
             )}
 
-            {/* Accepted Orders Tab */}
             {tab === "ACCEPTED" && (
                 <Box>
                     {acceptedOrders.length === 0 ? (
@@ -131,7 +127,7 @@ export default function OrderManagementPage() {
                     ) : (
                         <>
                             <Alert severity="info" sx={{ mb: 3 }}>
-                                <strong>Use Case #12:</strong> Mark orders as ready for pickup when they're prepared.
+                               Mark orders as ready for pickup when they're prepared.
                             </Alert>
                             <Grid container spacing={3}>
                                 {acceptedOrders.map((order) => (
@@ -145,7 +141,6 @@ export default function OrderManagementPage() {
                 </Box>
             )}
 
-            {/* Ready Orders Tab */}
             {tab === "READY" && (
                 <Box>
                     {readyOrders.length === 0 ? (
@@ -162,7 +157,6 @@ export default function OrderManagementPage() {
                 </Box>
             )}
 
-            {/* Completed Orders Tab */}
             {tab === "COMPLETED" && (
                 <Box>
                     {completedOrders.length === 0 ? (
@@ -179,7 +173,6 @@ export default function OrderManagementPage() {
                 </Box>
             )}
 
-            {/* Rejected Orders Tab */}
             {tab === "REJECTED" && (
                 <Box>
                     {rejectedOrders.length === 0 ? (

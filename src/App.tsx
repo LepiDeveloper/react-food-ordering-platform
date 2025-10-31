@@ -24,7 +24,7 @@ function AuthenticatedApp() {
         }
     }, [isLoading, restaurant, navigate]);
 
-    return null; // nothing shown while redirecting
+    return null;
 }
 
 function App() {
@@ -35,7 +35,6 @@ function App() {
     return (
         <BrowserRouter>
             <Routes>
-                {/* Public Routes - Always accessible */}
                 <Route path="/" element={<LoginPage />} />
                 <Route path="/customer/dashboard" element={<CustomerDashboardPage />} />
                 <Route path="/customer/restaurant/:restaurantId" element={<RestaurantDetailsPage />} />
@@ -43,7 +42,6 @@ function App() {
                 <Route path="/customer/checkout" element={<CheckoutPage />} />
                 <Route path="/customer/order/:orderId" element={<OrderTrackingPage />} />
 
-                {/* Protected Owner Routes - Require authentication */}
                 {keycloak.authenticated ? (
                     <>
                         <Route path="/auth" element={<AuthenticatedApp />} />
@@ -56,14 +54,11 @@ function App() {
                     <Route path="/owner/*" element={<Navigate to="/" replace />} />
                 )}
 
-                {/* Fallback */}
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </BrowserRouter>
     );
 
 }
-
-
 
 export default App;

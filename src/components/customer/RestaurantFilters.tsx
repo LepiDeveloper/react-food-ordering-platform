@@ -25,15 +25,11 @@ export default function RestaurantFilters({ onFilterChange }: RestaurantFiltersP
         priceRanges: [],
     });
 
-    // Local state for text inputs to avoid immediate updates
     const [localDistance, setLocalDistance] = useState<string>("");
     const [localDeliveryTime, setLocalDeliveryTime] = useState<string>("");
 
-    // Debounce timer ref
-    // Debounce timer ref
     const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    // Debounced filter change
     const debouncedFilterChange = (newFilters: RestaurantFilterState) => {
         if (debounceTimer.current) {
             clearTimeout(debounceTimer.current);
@@ -41,10 +37,9 @@ export default function RestaurantFilters({ onFilterChange }: RestaurantFiltersP
 
         debounceTimer.current = setTimeout(() => {
             onFilterChange(newFilters);
-        }, 500); // Wait 500ms after user stops typing
+        }, 500);
     };
 
-    // Cleanup timeout on unmount
     useEffect(() => {
         return () => {
             if (debounceTimer.current) {

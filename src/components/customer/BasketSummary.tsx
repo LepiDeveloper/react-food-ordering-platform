@@ -44,7 +44,6 @@ export default function BasketSummary() {
         );
     }
 
-    // Check for unavailable items (Use Case #21)
     const unavailableItems = basket.items.filter(
         (item) => item.dishState !== "PUBLISHED"
     );

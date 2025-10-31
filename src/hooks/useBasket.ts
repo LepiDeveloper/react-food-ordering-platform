@@ -14,7 +14,6 @@ import type {
     CheckoutRequest
 } from "../model/basket";
 
-// Get customer ID from localStorage or generate one for guest users
 export function useCustomerId(): string {
     const stored = localStorage.getItem("customerId");
     if (stored) return stored;
@@ -30,7 +29,7 @@ export function useBasket() {
     return useQuery({
         queryKey: ["basket", customerId],
         queryFn: () => getBasket(customerId),
-        refetchInterval: 10000, // Poll every 10 seconds to check dish availability (Use Case #21)
+        refetchInterval: 10000,
         staleTime: 5000,
     });
 }
@@ -91,7 +90,7 @@ export function useValidateBasket() {
     return useQuery({
         queryKey: ["basket-validation", customerId],
         queryFn: () => validateBasket(customerId),
-        enabled: false, // Only run when explicitly called
+        enabled: false,
     });
 }
 
@@ -103,7 +102,6 @@ export function useCheckoutBasket() {
         mutationFn: (checkoutData: CheckoutRequest) =>
             checkoutBasket(customerId, checkoutData),
         onSuccess: () => {
-            // Clear basket after successful checkout
             queryClient.setQueryData(["basket", customerId], null);
             queryClient.invalidateQueries({ queryKey: ["orders"] });
         },

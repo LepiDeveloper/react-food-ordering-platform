@@ -74,7 +74,6 @@ export default function CheckoutPage() {
 
         checkoutMutation.mutate(checkoutData, {
             onSuccess: (order) => {
-                // Use Case #24 - Redirect to order tracking with order ID
                 navigate(`/customer/order/${order.id}`);
             },
             onError: (error: any) => {
@@ -222,11 +221,10 @@ export default function CheckoutPage() {
 
                             <Box sx={{ mt: 3 }}>
                                 <Typography variant="h6" gutterBottom>
-                                    Payment Method (Use Case #23)
+                                    Payment Method
                                 </Typography>
                                 <Alert severity="info">
-                                    Payment is currently mocked. In production, this would
-                                    integrate with a payment provider.
+                                    Payment is not working.
                                 </Alert>
                             </Box>
                         </CardContent>

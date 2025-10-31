@@ -165,14 +165,12 @@ export default function DishManagementPage() {
                 )}
             </Grid>
 
-            {/* Create Dialog */}
             <DishFormDialog
                 open={createDialogOpen}
                 onClose={() => setCreateDialogOpen(false)}
                 restaurantId={restaurant?.id}
             />
 
-            {/* Edit Dialog */}
             {editDishId && (
                 <DishFormDialog
                     open={true}
@@ -182,7 +180,6 @@ export default function DishManagementPage() {
                 />
             )}
 
-            {/* Schedule Dialog */}
             <Dialog open={scheduleDialogOpen} onClose={() => setScheduleDialogOpen(false)}>
                 <DialogTitle>Schedule Pending Changes</DialogTitle>
                 <DialogContent>
@@ -208,7 +205,6 @@ export default function DishManagementPage() {
                 </DialogActions>
             </Dialog>
 
-            {/* Snackbar */}
             <Snackbar
                 open={snackbar.open}
                 autoHideDuration={6000}

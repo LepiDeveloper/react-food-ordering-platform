@@ -49,14 +49,12 @@ export function useCreateDish() {
             if (!keycloak.token) throw new Error("Token not available");
             return createDish(data, keycloak.token);
         },
-        // Optimistic update
+
         onMutate: async (newDish) => {
             if (!newDish.restaurantId) return;
 
-            // Cancel any outgoing refetches
             await queryClient.cancelQueries({ queryKey: ["dishes", newDish.restaurantId] });
 
-            // Snapshot previous value
             const previousDishes = queryClient.getQueryData<Dish[]>(["dishes", newDish.restaurantId]);
 
             // Optimistically update cache
@@ -84,12 +82,10 @@ export function useCreateDish() {
         },
         onError: (_err, newDish, context) => {
             if (newDish.restaurantId) {
-                // Rollback
                 queryClient.setQueryData(["dishes", newDish.restaurantId], context?.previousDishes);
             }
         },
         onSuccess: (createdDish, variables) => {
-            // Replace temp dish with real one
             if (!variables.restaurantId) return;
 
             queryClient.setQueryData<Dish[]>(["dishes", variables.restaurantId], (old = []) =>
@@ -109,7 +105,6 @@ export function useEditDish() {
             return editDish(dishId, data, keycloak.token);
         },
         onSuccess: (updatedDish) => {
-            // Update the cache manually
             queryClient.setQueryData<Dish[]>(["dishes", updatedDish.restaurantId], (old = []) =>
                 old.map((d) => (d.id === updatedDish.id ? updatedDish : d))
             );
@@ -129,12 +124,11 @@ export function usePublishDish() {
             return publishDish(dishId, keycloak.token);
         },
         onSuccess: (updatedDish) => {
-            console.log("Publish success, updated dish:", updatedDish); // Debug log
+            console.log("Publish success, updated dish:", updatedDish);
 
-            // Update the cache manually
             queryClient.setQueryData<Dish[]>(["dishes", updatedDish.restaurantId], (old = []) => {
                 const updated = old.map((d) => (d.id === updatedDish.id ? updatedDish : d));
-                console.log("Updated dishes cache:", updated); // Debug log
+                console.log("Updated dishes cache:", updated);
                 return updated;
             });
             queryClient.setQueryData<Dish>(["dish", updatedDish.id], updatedDish);
@@ -152,12 +146,12 @@ export function useUnpublishDish() {
             return unpublishDish(dishId, keycloak.token);
         },
         onSuccess: (updatedDish) => {
-            console.log("Unpublish success, updated dish:", updatedDish); // Debug log
+            console.log("Unpublish success, updated dish:", updatedDish);
 
             // Update the cache manually
             queryClient.setQueryData<Dish[]>(["dishes", updatedDish.restaurantId], (old = []) => {
                 const updated = old.map((d) => (d.id === updatedDish.id ? updatedDish : d));
-                console.log("Updated dishes cache:", updated); // Debug log
+                console.log("Updated dishes cache:", updated);
                 return updated;
             });
             queryClient.setQueryData<Dish>(["dish", updatedDish.id], updatedDish);
@@ -175,12 +169,12 @@ export function useMarkOutOfStock() {
             return markOutOfStock(dishId, keycloak.token);
         },
         onSuccess: (updatedDish) => {
-            console.log("Mark out of stock success, updated dish:", updatedDish); // Debug log
+            console.log("Mark out of stock success, updated dish:", updatedDish);
 
             // Update the cache manually
             queryClient.setQueryData<Dish[]>(["dishes", updatedDish.restaurantId], (old = []) => {
                 const updated = old.map((d) => (d.id === updatedDish.id ? updatedDish : d));
-                console.log("Updated dishes cache:", updated); // Debug log
+                console.log("Updated dishes cache:", updated);
                 return updated;
             });
             queryClient.setQueryData<Dish>(["dish", updatedDish.id], updatedDish);
@@ -198,12 +192,12 @@ export function useMarkInStock() {
             return markInStock(dishId, keycloak.token);
         },
         onSuccess: (updatedDish) => {
-            console.log("Mark in stock success, updated dish:", updatedDish); // Debug log
+            console.log("Mark in stock success, updated dish:", updatedDish);
 
             // Update the cache manually
             queryClient.setQueryData<Dish[]>(["dishes", updatedDish.restaurantId], (old = []) => {
                 const updated = old.map((d) => (d.id === updatedDish.id ? updatedDish : d));
-                console.log("Updated dishes cache:", updated); // Debug log
+                console.log("Updated dishes cache:", updated);
                 return updated;
             });
             queryClient.setQueryData<Dish>(["dish", updatedDish.id], updatedDish);

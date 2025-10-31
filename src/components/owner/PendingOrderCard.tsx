@@ -33,7 +33,6 @@ export default function PendingOrderCard({ order }: PendingOrderCardProps) {
     const acceptMutation = useAcceptOrder();
     const rejectMutation = useRejectOrder();
 
-    // Calculate time remaining (5 minutes from order time)
     useEffect(() => {
         const calculateTimeRemaining = () => {
             const orderTime = new Date(order.orderTime).getTime();
@@ -75,7 +74,7 @@ export default function PendingOrderCard({ order }: PendingOrderCardProps) {
         return `${mins}:${secs.toString().padStart(2, "0")}`;
     };
 
-    const isUrgent = timeRemaining < 120; // Less than 2 minutes
+    const isUrgent = timeRemaining < 120;
 
     return (
         <>

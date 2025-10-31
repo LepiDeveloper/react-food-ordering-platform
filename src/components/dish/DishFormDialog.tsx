@@ -46,7 +46,6 @@ export default function DishFormDialog({
         pictureUrl: "",
     });
 
-    // Load existing dish data when editing
     useEffect(() => {
         if (existingDish) {
             const version = existingDish.draftVersion || existingDish.liveVersion;

@@ -12,7 +12,6 @@ export default function OwnerDashboardPage() {
     if (isLoading) return <div>Loading...</div>;
     if (!restaurant) return <div>No restaurant found.</div>;
 
-    // Correct destructuring
     const {
         name,
         cuisineType,
