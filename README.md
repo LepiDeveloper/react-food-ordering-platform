@@ -1,64 +1,32 @@
-# 🍽️ Keep Dishes Going
+# Keep Dishes Going — Frontend
 
----
+React frontend for a full-stack food ordering platform.
 
-## 🚀 Challenges & Accomplishments
+## Tech Stack
+- React + TypeScript
+- React Query — async state management
+- React Hook Form — form handling
+- Keycloak — OAuth2 authentication
+- Material UI
+- Vite
 
-### Biggest Challenge
-The **delivery system integration** was the most complex part of this project. Despite my efforts, I was unable to implement it fully, which affected all related use cases.
+## Features
+- Owner dashboard — manage dishes, drafts, scheduling, orders
+- Customer flow — browse restaurants, filter dishes, basket, checkout, order tracking
+- Map and list view for restaurant discovery
+- Real-time order status updates via polling
+- Customers can order without signing up
 
-### Most Satisfying Achievement
-Implementing the **dish management system** was both difficult and rewarding — seeing it work as intended and managing live vs. draft dishes felt like a big success.
+## Related
+Backend repo: https://github.com/LepiDeveloper/java-food-ordering-platform.git 
 
----
-
-## ✅ Finished Features
-
-The following use cases were successfully implemented and tested:
-
-- Use cases **1–25** (except **#9**)
-- Additional completed use cases: **30** and **31**
-
-**Highlights:**
-- [x] Owner sign-up/sign-in with restaurant creation
-- [x] Manage dishes (add, edit drafts, publish/unpublish)
-- [x] Apply all pending changes or schedule them for later
-- [x] Mark dishes as out of stock or back in stock instantly
-- [x] Customers can browse restaurants and view details
-- [x] Filter and sort dishes by type, tags, or price
-- [x] Build baskets and safely checkout
-- [x] Track order progress from confirmation to readiness
-- [x] Customers can order **without signing up**
-- [x] Each owner manages **exactly one restaurant**
-- [x] Owner can create **a restaurant**
-- [x] Owner can accept/reject **an order**
-- [x] Owner can mark an order ready for pickup
-
----
-
-## ❌ Unfinished / Planned Features
-
-The following features are **in progress** or **not yet implemented**:
-
-- [ ] **Use Case 9** — Opening hours and manual open/close  
-  _(Backend implemented, frontend missing)_
-- [ ] **Use Cases 28 & 29** — Delivery service integration (RabbitMQ)  
-  _(Started but not finished)_
-- [ ] **Use Cases 26, 27 & 32** — Price range evolution, max 10 dishes rule, and adjustable price range criteria  
-  _(Not implemented)_
-
-**Future plans:**
-- Integrate RabbitMQ for order pickup/delivery events
-- Add price evolution graph with event-sourced data
-- Implement restaurant schedule management in the frontend  
-
-# 🍽️ Frontend Components & Hooks Overview
+# Frontend Components & Hooks Overview
 
 This document highlights the major components, hooks, and domain concepts used in the **Keep Dishes Going** frontend application.
 
 ---
 
-## 🧱 Components
+## Components
 
 ### **RestaurantCreateForm**
 A form component for restaurant owners to create a new restaurant.  
@@ -200,14 +168,14 @@ Tags to describe dietary properties of dishes, including:
 
 ---
 
-## 🔄 Order Statuses
+## Order Statuses
 
 The lifecycle of an order:
 `PENDING → ACCEPTED → REJECTED → PREPARING → READY_FOR_PICKUP → PICKED_UP → DELIVERED → CANCELLED`
 
 ---
 
-## 🔐 Keycloak Integration
+## Keycloak Integration
 
 Used for **authentication and authorization**,  
 managing tokens and user sessions in the frontend.
